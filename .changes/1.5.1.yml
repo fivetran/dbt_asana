@@ -1,0 +1,35 @@
+version: 1.5.1
+pr_number: 72
+is_breaking: false
+bug_fixes:
+- title: Task durations stop at completion
+  description: '`days_open`, `days_since_last_assignment`, and `days_since_first_assignment`
+    in `asana__task` now end at `completed_at` for completed tasks. Before, they ran
+    to the current date and kept growing every day. This also corrects the close-time
+    averages built from them: `avg_close_time_days` and `avg_close_time_assigned_days`
+    in `asana__project`, `asana__team`, and `asana__user`, and `avg_days_open` and
+    `avg_days_assigned` in `asana__tag`.'
+- title: Daily completed-task counts
+  description: '`number_of_tasks_completed` in `asana__daily_metrics` was always 0.
+    Tasks are now counted on the day they are completed, and tasks created and completed
+    on the same day now appear in `number_of_tasks_created`. A completed task counts
+    as open only before its completion day, so it is never counted as both open and
+    completed on the same day.'
+- title: Open-task counts by tag
+  description: '`number_of_open_tasks` and `number_of_assigned_open_tasks` in `asana__tag`
+    were always 0 because the model only read completed tasks. Open tasks are now
+    included.'
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Fixed task durations for completed tasks.
+  pr_number: 60
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Fixed daily completed-task counts.
+  pr_number: 62
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Fixed open-task counts by tag.
+  pr_number: 64
+date: '2026-12-11'
